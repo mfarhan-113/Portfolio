@@ -6,3 +6,37 @@ header{padding:26px 0;display:flex;justify-content:space-between;align-items:cen
 .plaque{border:0}.feature-cta{display:inline-block;margin-top:17px;color:var(--ice);font-weight:680}.section .eyebrow{color:var(--ice)}.section .title{margin-bottom:25px}.strip{display:grid;gap:9px}.strip article{display:grid;grid-template-columns:minmax(120px,.36fr) 1fr;gap:14px;border-top:1px solid var(--line);padding:14px 0}.strip h3{margin:0;font-size:19px;letter-spacing:-.028em}.strip p{margin:5px 0 0;max-width:70ch}.index-list{list-style:none;margin:0;padding:0}.index-list li{padding:12px 0;border-bottom:1px solid var(--line)}.index-list a{text-decoration:none}.index-list a:hover{text-decoration:underline}.links{display:flex;flex-wrap:wrap;gap:15px}.header-pad{padding-top:8px}.case-hero{padding:75px 0 55px}.case-hero h1{font-size:clamp(52px,10vw,130px);line-height:.92;letter-spacing:-.09em;font-weight:560;margin:10px 0 20px}.case-hero h1 span{color:var(--ice)}.case-hero p{color:var(--muted);max-width:54ch}.case-grid{display:grid;grid-template-columns:minmax(160px,.42fr) minmax(0,1fr);gap:22px}.case-grid article{max-width:70ch}.case-grid h2{font-size:33px;letter-spacing:-.04em}.case-grid p{max-width:68ch}.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.pipeline span{display:block;background:#121b29;border:1px solid #394a64;padding:11px;color:var(--ice);font-size:13px}.skip{position:absolute;left:10px;top:10px;z-index:4;background:#fff;color:#111;padding:8px;transform:translateY(-160%)}.skip:focus{transform:none}.with-visual{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center}.case-visual{width:100%;max-width:560px;justify-self:end}.label a{white-space:nowrap}.section details summary{cursor:pointer;color:var(--ice);font-weight:670}.section details ul{padding-left:20px;color:var(--muted)}.contactline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:750px){.case-hero{padding:45px 0 25px}.case-grid,.with-visual{grid-template-columns:1fr}.case-visual{justify-self:start;max-width:440px}.strip article{grid-template-columns:1fr;gap:4px}}
 @media(max-width:420px){.pipeline{grid-template-columns:1fr}.case-hero h1{font-size:clamp(45px,15vw,72px)}header nav a:nth-child(2){display:none}}
+
+/* Keep every section and control reachable on narrow and touch screens. */
+@media (max-width: 830px) {
+  .feature, .case-grid, .with-visual { grid-template-columns: minmax(0, 1fr); }
+  .case-visual { display: block; height: auto; justify-self: start; }
+  .case-grid > *, .with-visual > *, .strip > *, .pipeline > *, .other > * { min-width: 0; }
+  .case-hero h1 { overflow-wrap: anywhere; }
+}
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 32px); }
+  header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 7px 0 0; }
+  header .brand { display: flex; align-items: center; min-height: 44px; justify-self: start; font-size: 13px; }
+  header nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  header nav a, header nav a:nth-child(2) { display: flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 2px; font-size: 12px; }
+  header nav a:first-child { justify-content: start; }
+  header nav a:last-child { justify-content: end; }
+  .hero { min-height: 0; grid-template-rows: auto auto auto; }
+  .hero .art { inset: auto 0 0; height: clamp(210px, 59vw, 305px); object-fit: cover; object-position: 64% 53%; transform: none; mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 87%, #0005 100%); }
+  .hero::after { background: none; }
+  .hero .sweep { display: none; }
+  .intro { padding: clamp(28px, 8vw, 42px) 0 clamp(112px, 32vw, 172px); }
+  .intro h1 { font-size: clamp(41px, 12.35vw, 64px); letter-spacing: -.07em; line-height: .98; max-width: 12ch; }
+  .intro .sub { margin-bottom: 20px; }
+  .plaque { min-height: 32px; margin-top: 0; padding: 5px 0 12px; text-shadow: 0 1px 8px #000; }
+  .section { padding: 34px 0; }
+  .section h2 { font-size: clamp(34px, 10vw, 51px); line-height: 1.03; overflow-wrap: anywhere; }
+  .feature-cta { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 0; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .steps button { min-height: 44px; }
+  .case-hero h1 { font-size: clamp(40px, 12.35vw, 66px); letter-spacing: -.065em; }
+  .case-grid h2 { font-size: clamp(25px, 7vw, 33px); }
+  .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .index-list a, .links a, .contactline a { overflow-wrap: anywhere; }
+}
